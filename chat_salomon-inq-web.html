@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chat Inmobiliaria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chatbots.css">
+</head>
+
+<body>
+
+  <div class="chat-container">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+      <div class="header-back">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" />
+        </svg>
+      </div>
+      <div class="header-avatar">🏢</div>
+      <div class="header-info">
+        <div class="name">Inmobiliaria</div>
+        <div class="status">
+          <span class="status-dot"></span>
+          En línea
+        </div>
+      </div>
+      <div class="header-actions">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path
+            d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.56.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.56 1 1 0 01-.25 1.02l-2.2 2.21z" />
+        </svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <circle cx="12" cy="5" r="2" />
+          <circle cx="12" cy="12" r="2" />
+          <circle cx="12" cy="19" r="2" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div class="chat-body" id="chat">
+      <div class="date-separator"><span>Hoy</span></div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="chat-footer">
+      <button class="emoji-btn" title="Emoji">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="#666">
+          <path
+            d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 14.4C14.9 17.67 13.5 18.3 12 18.3s-2.9-.63-4.23-1.9a.75.75 0 011.06-1.06C9.79 16.26 10.85 16.8 12 16.8s2.21-.54 3.17-1.46a.75.75 0 011.06 1.06zM8.5 11a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm7 0a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" />
+        </svg>
+      </button>
+      <div class="input-wrap">
+        <textarea id="input" rows="1" placeholder="Escribe un mensaje…"></textarea>
+      </div>
+      <button class="send-btn" id="send" title="Enviar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+          <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://j7otuc14ab.execute-api.us-east-2.amazonaws.com/prod";
+
+    // Session
+    let sessionId = localStorage.getItem("chatSession_salomon");
+    if (!sessionId) {
+      sessionId = "sess-" + Math.random().toString(36).substr(2, 9) + "-" + Date.now();
+      localStorage.setItem("chatSession_salomon", sessionId);
+    }
+
+    const chatEl = document.getElementById("chat");
+    const inputEl = document.getElementById("input");
+    const sendBtn = document.getElementById("send");
+    let history = [];
+
+    // ─── Auto-grow textarea ───────────────────────────────────────────
+    inputEl.addEventListener("input", () => {
+      inputEl.style.height = "auto";
+      inputEl.style.height = Math.min(inputEl.scrollHeight, 120) + "px";
+    });
+
+    // ─── Simple Markdown → HTML parser ───────────────────────────────
+    function markdownToHtml(text) {
+      if (!text) return "";
+
+      let html = text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+      // Listas no-ordenadas (* o - al inicio de línea)
+      html = html.replace(/^[\*\-]\s+(.+)$/gm, "<li>$1</li>");
+      // Listas ordenadas (1. 2. etc.)
+      html = html.replace(/^\d+\.\s+(.+)$/gm, "<oli>$1</oli>");
+
+      // Blockquotes
+      html = html.replace(/^&gt;\s?(.+)$/gm, "<bq>$1</bq>");
+
+      // Horizontal rule
+      html = html.replace(/^---+$/gm, "<hr/>");
+
+      // Bold + italic
+      html = html.replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>");
+      // Bold
+      html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      html = html.replace(/__(.+?)__/g, "<strong>$1</strong>");
+      // Italic
+      html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+      html = html.replace(/_(.+?)_/g, "<em>$1</em>");
+      // Inline code
+      html = html.replace(/`(.+?)`/g, "<code>$1</code>");
+
+      // Links [text](url)
+      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g,
+        '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+      // Auto-links (bare URLs in text)
+      html = html.replace(/(^|[\s,;(])(https?:\/\/[^\s<>"']+)/g,
+        '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+
+      // Wrap consecutive <li> in <ul>
+      html = html.replace(/((<li>.*<\/li>\n?)+)/g, "<ul>$1</ul>");
+      // Wrap <oli> tags in <ol>
+      html = html.replace(/<oli>/g, "<li>").replace(/<\/oli>/g, "</li>");
+      html = html.replace(/((<li>.*<\/li>\n?)+)/g, function (match) {
+        return match.startsWith("<ul>") ? match : "<ol>" + match + "</ol>";
+      });
+
+      // Blockquote wrapping
+      html = html.replace(/<bq>(.*?)<\/bq>/g, "<blockquote>$1</blockquote>");
+
+      // Paragraphs: split por doble salto, wrap each non-block element
+      const lines = html.split(/\n\n+/);
+      html = lines.map(block => {
+        block = block.trim();
+        if (!block) return "";
+        if (/^<(ul|ol|blockquote|hr|h[1-6])/.test(block)) return block;
+        block = block.replace(/\n/g, "<br>");
+        return "<p>" + block + "</p>";
+      }).join("\n");
+
+      return html;
+    }
+
+    // ─── Time helper ────────────────────────────────────────────────
+    function nowTime() {
+      return new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    // ─── Append a message bubble ─────────────────────────────────────
+    function appendMessage(role, text) {
+      const row = document.createElement("div");
+      row.className = "message-row " + (role === "user" ? "user" : "bot");
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+
+      if (role === "user") {
+        bubble.innerHTML = text
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/\n/g, "<br>");
+      } else {
+        bubble.innerHTML = markdownToHtml(text);
+      }
+
+      const meta = document.createElement("div");
+      meta.className = "bubble-meta";
+      meta.innerHTML = nowTime() +
+        (role === "user" ? ' <span class="ticks">✓✓</span>' : "");
+
+      row.appendChild(bubble);
+      row.appendChild(meta);
+      chatEl.appendChild(row);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+
+    // ─── Typing indicator ────────────────────────────────────────────
+    let typingEl = null;
+    function showTyping() {
+      typingEl = document.createElement("div");
+      typingEl.className = "typing-row";
+      typingEl.innerHTML = `
+        <div class="typing-bubble">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+        </div>`;
+      chatEl.appendChild(typingEl);
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+    function hideTyping() {
+      if (typingEl) { typingEl.remove(); typingEl = null; }
+    }
+
+    // ─── Send message ────────────────────────────────────────────────
+    async function sendMessage() {
+      const msg = inputEl.value.trim();
+      if (!msg) return;
+
+      appendMessage("user", msg);
+      inputEl.value = "";
+      inputEl.style.height = "auto";
+
+      showTyping();
+
+      try {
+        const payload = {
+          botId: "synaptx-salomon-inq-web",
+          action: "chat",
+          sessionId,
+          message: msg,
+          history
+        };
+
+        const resp = await fetch(API_URL + "/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await resp.json();
+        hideTyping();
+        history = data.history || history;
+        appendMessage("assistant", data.reply || "(sin respuesta)");
+      } catch (err) {
+        hideTyping();
+        appendMessage("assistant", "❌ Error al conectar con el servidor. Intentá de nuevo.");
+      }
+    }
+
+    // ─── Events ─────────────────────────────────────────────────────
+    sendBtn.addEventListener("click", sendMessage);
+    inputEl.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    // ─── Welcome message ─────────────────────────────────────────────
+   setTimeout(() => {
+      appendMessage("assistant",
+        "¡Hola! Soy la asesora virtual de atención al cliente de **Salomon Inmobiliaria 😊**.\n\n" +
+        "¿En qué puedo ayudarte hoy? Elegí una opción:\n" +
+        "1️⃣ Quiero alquilar / comprar\n" +
+        "2️⃣ Soy propietario\n" +
+        "3️⃣ Soy inquilino\n" +
+        "4️⃣ Consorcio\n" +
+        "5️⃣ Otras consultas\n"         
+      );
+    }, 600);
+    
+  </script>
+
+</body>
+
+</html>
+
+
+

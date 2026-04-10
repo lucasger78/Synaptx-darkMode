@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demo de bot de ventas de Kávora Mobility — Synaptx">
+  <title>Demo Ventas · Synaptx</title>
+  <link rel="shortcut icon" href="images/logosyn.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/chatbot-page.css">
+</head>
+<body>
+
+<!-- Video Background -->
+<div id="video-bg">
+  <video autoplay muted loop playsinline>
+    <source src="images/video-bg-01.mp4" type="video/mp4">
+  </video>
+</div>
+
+<div class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index-v2.html" class="logo">
+        <img src="images/logosyn.png" alt="Synaptx">
+        <span class="logo-text">synaptx</span>
+      </a>
+      <a href="index-v2.html#demos" class="nav-back">
+        <i class="fa-solid fa-arrow-left"></i> Volver a los demos
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="chat-page-main">
+
+    <!-- Header -->
+    <div class="chat-page-header">
+      <div class="chat-page-badge badge-ventas">
+        <span class="dot-live"></span> Demo activo · Ventas
+      </div>
+      <h1 class="chat-page-title">Bot de <em>Ventas</em></h1>
+      <p class="chat-page-desc">
+        <strong>Kávora Mobility</strong> — Asesora en la compra de monopatines y bicis eléctricas con atención personalizada y cálida.
+      </p>
+    </div>
+
+    <!-- CHAT WIDGET -->
+    <div class="chat-widget">
+      <div class="chat-header">
+        <div class="header-avatar">
+          <img src="images/nico.png" alt="Nico">
+        </div>
+        <div class="header-info">
+          <div class="header-name">Nico — Kávora Mobility</div>
+          <div class="header-status">
+            <span class="status-dot"></span> Asesor virtual · en línea
+          </div>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chat">
+        <div class="date-sep">Hoy</div>
+      </div>
+
+      <div class="chat-footer">
+        <div class="input-wrap">
+          <textarea id="input" rows="1" placeholder="Escribí tu mensaje…" aria-label="Mensaje"></textarea>
+        </div>
+        <button class="send-btn" id="send" aria-label="Enviar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-branding">Impulsado por IA · <a href="index-v2.html">Synaptx</a></div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const API_URL  = "https://46hrjf5p10.execute-api.us-east-1.amazonaws.com/prod";
+  const BOT_ID   = "kavora_ven_ej";
+  const BOT_EMOJI = "🛴";
+
+  let sessionId = sessionStorage.getItem("chat_session_ventas");
+  if (!sessionId) {
+    sessionId = "web-" + Math.random().toString(36).slice(2,9) + "-" + Date.now();
+    sessionStorage.setItem("chat_session_ventas", sessionId);
+  }
+
+  const chatEl  = document.getElementById("chat");
+  const inputEl = document.getElementById("input");
+  const sendBtn = document.getElementById("send");
+
+  // Auto-grow textarea
+  inputEl.addEventListener("input", () => {
+    inputEl.style.height = "auto";
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 100) + "px";
+  });
+
+  function nowTime() {
+    return new Date().toLocaleTimeString("es-AR", { hour:"2-digit", minute:"2-digit" });
+  }
+
+  function mdToHtml(text) {
+    if (!text) return "";
+    let h = text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    h = h.replace(/\*\*\*(.+?)\*\*\*/g,"<strong><em>$1</em></strong>");
+    h = h.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+    h = h.replace(/__(.+?)__/g,"<strong>$1</strong>");
+    h = h.replace(/\*(.+?)\*/g,"<em>$1</em>");
+    h = h.replace(/_(.+?)_/g,"<em>$1</em>");
+    h = h.replace(/`(.+?)`/g,"<code>$1</code>");
+    h = h.replace(/^[\*\-]\s+(.+)$/gm,"<li>$1</li>");
+    h = h.replace(/((<li>.*<\/li>\n?)+)/g,"<ul>$1</ul>");
+    h = h.replace(/^---+$/gm,"<hr/>");
+    h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+    h = h.replace(/(^|[\s,;(])(https?:\/\/[^\s<>"']+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+    h = h.split(/\n\n+/).map(b => {
+      b = b.trim(); if (!b) return "";
+      if (/^<(ul|ol|hr)/.test(b)) return b;
+      return "<p>" + b.replace(/\n/g,"<br>") + "</p>";
+    }).join("\n");
+    return h;
+  }
+
+  function appendMsg(role, text) {
+    const row = document.createElement("div");
+    row.className = "msg-row " + (role === "user" ? "user" : "bot");
+    if (role === "bot") {
+      const av = document.createElement("div");
+      av.className = "msg-avatar";
+      av.textContent = BOT_EMOJI;
+      row.appendChild(av);
+    }
+    const wrap = document.createElement("div");
+    wrap.className = "bubble-wrap";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.innerHTML = role === "user"
+      ? text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>")
+      : mdToHtml(text);
+    const meta = document.createElement("div");
+    meta.className = "bubble-meta";
+    meta.innerHTML = nowTime() + (role === "user" ? ' <span class="ticks">✓✓</span>' : "");
+    wrap.appendChild(bubble);
+    wrap.appendChild(meta);
+    row.appendChild(wrap);
+    chatEl.appendChild(row);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+
+  let typingEl = null;
+  function showTyping() {
+    typingEl = document.createElement("div");
+    typingEl.className = "typing-row";
+    typingEl.innerHTML = `<div class="msg-avatar">${BOT_EMOJI}</div><div class="typing-bubble"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+    chatEl.appendChild(typingEl);
+    chatEl.scrollTop = chatEl.scrollHeight;
+  }
+  function hideTyping() { if (typingEl) { typingEl.remove(); typingEl = null; } }
+
+  async function sendMessage() {
+    const msg = inputEl.value.trim();
+    if (!msg || sendBtn.disabled) return;
+    appendMsg("user", msg);
+    inputEl.value = ""; inputEl.style.height = "auto";
+    sendBtn.disabled = true; showTyping();
+    try {
+      const resp = await fetch(API_URL + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ botId: BOT_ID, sessionId, message: msg })
+      });
+      const data = await resp.json();
+      hideTyping();
+      appendMsg("bot", data.reply || "(sin respuesta)");
+    } catch {
+      hideTyping();
+      appendMsg("bot", "❌ Error de conexión. Por favor intentá de nuevo.");
+    } finally {
+      sendBtn.disabled = false; inputEl.focus();
+    }
+  }
+
+  sendBtn.addEventListener("click", sendMessage);
+  inputEl.addEventListener("keydown", e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+  });
+
+  // Saludo inicial
+  (async () => {
+    showTyping();
+    try {
+      const resp = await fetch(API_URL + "/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ botId: BOT_ID, sessionId, message: "Hola" })
+      });
+      const data = await resp.json();
+      hideTyping();
+      if (data.reply) appendMsg("bot", data.reply);
+    } catch {
+      hideTyping();
+      appendMsg("bot", "¡Hola! Soy Nico, tu asesor de Kávora Mobility 🛴 ¿Buscás una bici o monopatín eléctrico?");
+    }
+  })();
+</script>
+
+</body>
+</html>

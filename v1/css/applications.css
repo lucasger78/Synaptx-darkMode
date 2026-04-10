@@ -1,0 +1,203 @@
+.applications-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.applications-container h1 {
+    font-size: 2.5rem;
+    color: #34568B;
+    margin-bottom: 20px;
+}
+
+.blue-line {
+    width: 60px;
+    height: 3px;
+    background-color: #34568B;
+}
+
+.intro-text {
+    max-width: 100%;
+    margin: 0;
+}
+
+.intro-text h2 {
+    color: #34568B;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.intro-text p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Acordeón */
+.accordion {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.accordion-item {
+    margin-bottom: 10px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.accordion-header {
+    width: 100%;
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.accordion-header span {
+    font-size: 1.2rem;
+    color: #34568B;
+}
+
+.accordion-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #34568B;
+    cursor: pointer;
+    padding: 0 10px;
+    line-height: 1;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 2000px;
+    padding: 20px;
+}
+
+.subsection {
+    margin-bottom: 30px;
+}
+
+.subsection h3 {
+    color: #34568B;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.subsection ul {
+    list-style: none;
+    padding: 0;
+}
+
+.subsection li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+}
+
+.feature {
+    font-weight: bold;
+    color: #34568B;
+}
+
+/* Estilos responsivos */
+@media (max-width: 992px) {
+    .applications-container {
+        padding: 30px 15px;
+    }
+
+    .applications-container h1 {
+        font-size: 2rem;
+    }
+
+    .intro-text h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .applications-container {
+        padding: 20px 10px;
+    }
+
+    .applications-container h1 {
+        font-size: 1.8rem;
+    }
+
+    .intro-text h2 {
+        font-size: 1.3rem;
+    }
+
+    .intro-text p {
+        font-size: 1rem;
+    }
+
+    .accordion-header {
+        padding: 12px 15px;
+    }
+
+    .accordion-header span {
+        font-size: 1.1rem;
+    }
+
+    .accordion-content {
+        padding: 15px;
+    }
+
+    .subsection h3 {
+        font-size: 1rem;
+    }
+
+    .subsection li {
+        font-size: 0.95rem;
+        margin-bottom: 15px;
+        padding-left: 15px;
+        border-left: 3px solid #34568B;
+        margin-left: 5px;
+    }
+
+    .feature {
+        display: block;
+        margin-bottom: 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .applications-container h1 {
+        font-size: 1.6rem;
+    }
+
+    .accordion-header {
+        padding: 10px 12px;
+    }
+
+    .accordion-header span {
+        font-size: 1rem;
+    }
+
+    .accordion-toggle {
+        font-size: 1.2rem;
+    }
+
+    .accordion-item {
+        margin-bottom: 8px;
+    }
+
+    .subsection {
+        margin-bottom: 20px;
+    }
+}
+
+.accordion-content {
+    display: none;
+}
+
+.accordion-item.active .accordion-content {
+    display: block;
+}
