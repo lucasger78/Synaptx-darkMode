@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Synaptx - Chatbots de IA conversacional para PYMEs. Automatizá atención al cliente, ventas y turnos con IA integrada a WhatsApp y más.">
+  <meta name="description"
+    content="Synaptx - Chatbots de IA conversacional para PYMEs. Automatizá atención al cliente, ventas y turnos con IA integrada a WhatsApp y más.">
   <title>Synaptx — IA Conversacional para tu Negocio</title>
   <link rel="shortcut icon" href="images/logosyn.png">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -20,23 +24,31 @@
        TOKENS & RESET
     ========================================== */
     :root {
-      --pink:    #ff009d;
-      --violet:  #ad37f1;
-      --dark:    #0e0e12;
-      --dark2:   #16161e;
-      --glass:   rgba(255,255,255,0.06);
-      --border:  rgba(255,255,255,0.1);
-      --grad:    linear-gradient(135deg, var(--violet), var(--pink));
-      --grad-v:  linear-gradient(180deg, var(--violet), var(--pink));
-      --text:    #f0f0f5;
-      --muted:   rgba(240,240,245,0.55);
-      --font-h:  'Playfair Display', serif;
-      --font-b:  'Poppins', sans-serif;
+      --pink: #ff009d;
+      --violet: #ad37f1;
+      --dark: #0e0e12;
+      --dark2: #16161e;
+      --glass: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --grad: linear-gradient(135deg, var(--violet), var(--pink));
+      --grad-v: linear-gradient(180deg, var(--violet), var(--pink));
+      --text: #f0f0f5;
+      --muted: rgba(240, 240, 245, 0.55);
+      --font-h: 'Playfair Display', serif;
+      --font-b: 'Poppins', sans-serif;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: var(--font-b);
@@ -46,8 +58,14 @@
       line-height: 1.65;
     }
 
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+    }
 
     /* ==========================================
        VIDEO BG
@@ -58,25 +76,31 @@
       z-index: 0;
       overflow: hidden;
     }
+
     #video-bg video {
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
       opacity: 0.18;
     }
+
     #video-bg::after {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg,
-        rgba(14,14,18,0.55) 0%,
-        rgba(14,14,18,0.80) 50%,
-        rgba(14,14,18,0.97) 100%);
+          rgba(14, 14, 18, 0.55) 0%,
+          rgba(14, 14, 18, 0.80) 50%,
+          rgba(14, 14, 18, 0.97) 100%);
     }
 
     /* ==========================================
        LAYOUT WRAPPER
     ========================================== */
-    .page { position: relative; z-index: 1; }
+    .page {
+      position: relative;
+      z-index: 1;
+    }
 
     .container {
       max-width: 1100px;
@@ -89,13 +113,16 @@
     ========================================== */
     nav {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       z-index: 999;
       padding: 18px 0;
-      background: rgba(14,14,18,0.7);
+      background: rgba(14, 14, 18, 0.7);
       backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
+
     .nav-inner {
       display: flex;
       align-items: center;
@@ -104,12 +131,17 @@
       margin: 0 auto;
       padding: 0 28px;
     }
+
     .logo {
       display: flex;
       align-items: center;
       gap: 8px;
     }
-    .logo img { height: 28px; }
+
+    .logo img {
+      height: 28px;
+    }
+
     .logo-text {
       font-family: var(--font-h);
       font-size: 1.5rem;
@@ -118,11 +150,13 @@
       background-clip: text;
       color: transparent;
     }
+
     .nav-links {
       display: flex;
       gap: 36px;
       list-style: none;
     }
+
     .nav-links a {
       font-size: 0.875rem;
       font-weight: 500;
@@ -130,7 +164,11 @@
       transition: color 0.3s;
       letter-spacing: 0.03em;
     }
-    .nav-links a:hover { color: var(--text); }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
     .nav-cta {
       background: var(--grad);
       color: #fff !important;
@@ -140,7 +178,11 @@
       font-size: 0.85rem;
       transition: opacity 0.3s, transform 0.3s;
     }
-    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .nav-cta:hover {
+      opacity: 0.88;
+      transform: translateY(-1px);
+    }
 
     /* ==========================================
        HERO
@@ -151,12 +193,14 @@
       align-items: center;
       padding: 120px 0 80px;
     }
+
     .hero-inner {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 60px;
       align-items: center;
     }
+
     .hero-tag {
       display: inline-flex;
       align-items: center;
@@ -166,14 +210,32 @@
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--pink);
-      background: rgba(255,0,157,0.1);
-      border: 1px solid rgba(255,0,157,0.25);
+      background: rgba(255, 0, 157, 0.1);
+      border: 1px solid rgba(255, 0, 157, 0.25);
       padding: 6px 16px;
       border-radius: 50px;
       margin-bottom: 24px;
     }
-    .hero-tag span { width: 6px; height: 6px; background: var(--pink); border-radius: 50%; animation: pulse 1.5s infinite; }
-    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+
+    .hero-tag span {
+      width: 6px;
+      height: 6px;
+      background: var(--pink);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
 
     .hero-title {
       font-family: var(--font-h);
@@ -183,6 +245,7 @@
       margin-bottom: 20px;
       color: var(--text);
     }
+
     .hero-title em {
       font-style: italic;
       background: var(--grad);
@@ -190,6 +253,7 @@
       background-clip: text;
       color: transparent;
     }
+
     .hero-sub {
       font-size: 1.05rem;
       color: var(--muted);
@@ -197,12 +261,14 @@
       margin-bottom: 36px;
       max-width: 480px;
     }
+
     .hero-actions {
       display: flex;
       gap: 14px;
       align-items: center;
       flex-wrap: wrap;
     }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -215,12 +281,14 @@
       font-size: 0.95rem;
       letter-spacing: 0.02em;
       transition: transform 0.3s, box-shadow 0.3s;
-      box-shadow: 0 0 32px rgba(173,55,241,0.35);
+      box-shadow: 0 0 32px rgba(173, 55, 241, 0.35);
     }
+
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 48px rgba(255,0,157,0.45);
+      box-shadow: 0 0 48px rgba(255, 0, 157, 0.45);
     }
+
     .btn-ghost {
       display: inline-flex;
       align-items: center;
@@ -234,7 +302,11 @@
       border: 1px solid var(--border);
       transition: color 0.3s, border-color 0.3s;
     }
-    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
 
     /* Hero stats */
     .hero-stats {
@@ -244,7 +316,8 @@
       padding-top: 32px;
       border-top: 1px solid var(--border);
     }
-    .stat-item {}
+
+    /* .stat-item {} */
     .stat-num {
       font-family: var(--font-h);
       font-size: 1.8rem;
@@ -256,7 +329,13 @@
       line-height: 1;
       margin-bottom: 4px;
     }
-    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
 
     /* Hero right: chat preview card */
     .hero-chat-preview {
@@ -265,35 +344,97 @@
       border-radius: 20px;
       overflow: hidden;
       backdrop-filter: blur(12px);
-      box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 0 1px rgba(173,55,241,0.15);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(173, 55, 241, 0.15);
       animation: floatCard 4s ease-in-out infinite;
     }
-    @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+    @keyframes floatCard {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
     .chat-preview-header {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 14px 18px;
-      background: rgba(173,55,241,0.12);
+      background: rgba(173, 55, 241, 0.12);
       border-bottom: 1px solid var(--border);
     }
+
     .chat-preview-avatar {
-      width: 36px; height: 36px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       background: var(--grad);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem; color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #fff;
     }
-    .chat-preview-name { font-size: 0.9rem; font-weight: 600; }
-    .chat-preview-status { font-size: 0.72rem; color: #4ade80; display: flex; align-items: center; gap: 4px; }
-    .chat-preview-status::before { content:''; width:6px; height:6px; background:#4ade80; border-radius:50%; }
-    .chat-preview-dots { margin-left: auto; display: flex; gap: 5px; }
-    .chat-preview-dots span { width:8px; height:8px; border-radius:50%; background: var(--border); }
-    .chat-preview-dots span:first-child { background:#ff5563; }
-    .chat-preview-dots span:nth-child(2) { background:#ffc738; }
-    .chat-preview-dots span:last-child { background:#2bce6f; }
 
-    .chat-preview-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; min-height: 200px; }
+    .chat-preview-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .chat-preview-status {
+      font-size: 0.72rem;
+      color: #4ade80;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chat-preview-status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+
+    .chat-preview-dots {
+      margin-left: auto;
+      display: flex;
+      gap: 5px;
+    }
+
+    .chat-preview-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .chat-preview-dots span:first-child {
+      background: #ff5563;
+    }
+
+    .chat-preview-dots span:nth-child(2) {
+      background: #ffc738;
+    }
+
+    .chat-preview-dots span:last-child {
+      background: #2bce6f;
+    }
+
+    .chat-preview-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 200px;
+    }
+
     .cp-msg {
       max-width: 78%;
       padding: 10px 14px;
@@ -301,35 +442,64 @@
       font-size: 0.82rem;
       line-height: 1.5;
     }
+
     .cp-msg.bot {
-      background: rgba(173,55,241,0.18);
-      border: 1px solid rgba(173,55,241,0.2);
+      background: rgba(173, 55, 241, 0.18);
+      border: 1px solid rgba(173, 55, 241, 0.2);
       border-bottom-left-radius: 4px;
       align-self: flex-start;
       color: var(--text);
     }
+
     .cp-msg.user {
       background: var(--grad);
       border-bottom-right-radius: 4px;
       align-self: flex-end;
       color: #fff;
     }
+
     .cp-typing {
-      display: flex; gap: 4px; align-items: center;
+      display: flex;
+      gap: 4px;
+      align-items: center;
       padding: 10px 14px;
-      background: rgba(173,55,241,0.1);
+      background: rgba(173, 55, 241, 0.1);
       border-radius: 14px;
       border-bottom-left-radius: 4px;
       width: fit-content;
     }
+
     .cp-typing span {
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--violet); opacity: 0.7;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--violet);
+      opacity: 0.7;
       animation: typingDot 1.2s infinite;
     }
-    .cp-typing span:nth-child(2) { animation-delay: 0.2s; }
-    .cp-typing span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes typingDot { 0%,80%,100% { transform: scale(0.8); opacity:0.4; } 40% { transform: scale(1); opacity:1; } }
+
+    .cp-typing span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .cp-typing span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typingDot {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.8);
+        opacity: 0.4;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
 
     /* ==========================================
        SECTION HEADER
@@ -342,6 +512,7 @@
       color: var(--violet);
       margin-bottom: 12px;
     }
+
     .section-title {
       font-family: var(--font-h);
       font-size: clamp(1.8rem, 3.5vw, 2.6rem);
@@ -349,6 +520,7 @@
       line-height: 1.2;
       margin-bottom: 16px;
     }
+
     .section-title em {
       font-style: italic;
       background: var(--grad);
@@ -356,27 +528,43 @@
       background-clip: text;
       color: transparent;
     }
+
     .section-sub {
       font-size: 1rem;
       color: var(--muted);
       max-width: 560px;
       line-height: 1.7;
     }
-    .section-header { margin-bottom: 56px; }
-    .section-header.centered { text-align: center; }
-    .section-header.centered .section-sub { margin: 0 auto; }
 
-    section { padding: 100px 0; }
+    .section-header {
+      margin-bottom: 56px;
+    }
+
+    .section-header.centered {
+      text-align: center;
+    }
+
+    .section-header.centered .section-sub {
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 100px 0;
+    }
 
     /* ==========================================
        FEATURES / QUE HACEMOS
     ========================================== */
-    #features { background: rgba(255,255,255,0.015); }
+    #features {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(4,1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
+
     .feature-card {
       background: var(--glass);
       border: 1px solid var(--border);
@@ -384,32 +572,51 @@
       padding: 32px 22px;
       transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
+
     .feature-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(173,55,241,0.35);
-      box-shadow: 0 16px 48px rgba(173,55,241,0.15);
+      border-color: rgba(173, 55, 241, 0.35);
+      box-shadow: 0 16px 48px rgba(173, 55, 241, 0.15);
     }
+
     .feature-icon {
-      width: 48px; height: 48px;
-      background: rgba(173,55,241,0.12);
+      width: 48px;
+      height: 48px;
+      background: rgba(173, 55, 241, 0.12);
       border-radius: 12px;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 1.2rem;
       margin-bottom: 18px;
       color: var(--violet);
     }
-    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
-    .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.65; }
+
+    .feature-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
 
     /* ==========================================
        DEMOS — CHAT EN VIVO
     ========================================== */
-    #demos { padding: 100px 0; }
+    #demos {
+      padding: 100px 0;
+    }
+
     .demos-grid {
       display: grid;
-      grid-template-columns: repeat(2,1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
+
     .demo-card {
       background: var(--glass);
       border: 1px solid var(--border);
@@ -419,28 +626,51 @@
       flex-direction: column;
       transition: border-color 0.3s, box-shadow 0.3s;
     }
+
     .demo-card:hover {
-      border-color: rgba(173,55,241,0.3);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(173,55,241,0.15);
+      border-color: rgba(173, 55, 241, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(173, 55, 241, 0.15);
     }
+
     .demo-card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 16px 20px;
-      background: rgba(173,55,241,0.08);
+      background: rgba(173, 55, 241, 0.08);
       border-bottom: 1px solid var(--border);
     }
-    .demo-card-info { display: flex; align-items: center; gap: 10px; }
+
+    .demo-card-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .demo-avatar {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
       background: var(--grad);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem; color: #fff; flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
       font-weight: 700;
     }
-    .demo-name { font-size: 0.9rem; font-weight: 700; }
-    .demo-role { font-size: 0.72rem; color: var(--muted); }
+
+    .demo-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .demo-role {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
     .demo-badge {
       font-size: 0.7rem;
       font-weight: 700;
@@ -449,10 +679,30 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
-    .badge-ventas    { background: rgba(173,55,241,0.2); color: var(--violet); border: 1px solid rgba(173,55,241,0.3); }
-    .badge-reservas  { background: rgba(255,0,157,0.15); color: var(--pink);   border: 1px solid rgba(255,0,157,0.3); }
-    .badge-turnos    { background: rgba(74,222,128,0.1); color: #4ade80;       border: 1px solid rgba(74,222,128,0.2); }
-    .badge-atencion  { background: rgba(251,191,36,0.1); color: #fbbf24;       border: 1px solid rgba(251,191,36,0.25); }
+
+    .badge-ventas {
+      background: rgba(173, 55, 241, 0.2);
+      color: var(--violet);
+      border: 1px solid rgba(173, 55, 241, 0.3);
+    }
+
+    .badge-reservas {
+      background: rgba(255, 0, 157, 0.15);
+      color: var(--pink);
+      border: 1px solid rgba(255, 0, 157, 0.3);
+    }
+
+    .badge-turnos {
+      background: rgba(74, 222, 128, 0.1);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.2);
+    }
+
+    .badge-atencion {
+      background: rgba(251, 191, 36, 0.1);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
 
     .demo-card-desc {
       padding: 16px 20px;
@@ -461,7 +711,10 @@
       border-bottom: 1px solid var(--border);
       line-height: 1.55;
     }
-    .demo-card-desc strong { color: var(--text); }
+
+    .demo-card-desc strong {
+      color: var(--text);
+    }
 
     .demo-card-action {
       padding: 18px 20px;
@@ -470,7 +723,12 @@
       justify-content: space-between;
       margin-top: auto;
     }
-    .demo-hint { font-size: 0.78rem; color: var(--muted); }
+
+    .demo-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
     .btn-demo {
       display: inline-flex;
       align-items: center;
@@ -482,10 +740,17 @@
       font-size: 0.82rem;
       font-weight: 700;
       transition: transform 0.25s, box-shadow 0.25s;
-      box-shadow: 0 4px 20px rgba(173,55,241,0.3);
+      box-shadow: 0 4px 20px rgba(173, 55, 241, 0.3);
     }
-    .btn-demo:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,0,157,0.4); }
-    .btn-demo i { font-size: 0.8rem; }
+
+    .btn-demo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(255, 0, 157, 0.4);
+    }
+
+    .btn-demo i {
+      font-size: 0.8rem;
+    }
 
     /* Mini chat preview inside card */
     .demo-preview {
@@ -494,6 +759,7 @@
       flex-direction: column;
       gap: 8px;
     }
+
     .dp-msg {
       padding: 9px 13px;
       border-radius: 12px;
@@ -501,8 +767,19 @@
       line-height: 1.5;
       max-width: 85%;
     }
-    .dp-msg.bot  { background: rgba(173,55,241,0.15); border-bottom-left-radius: 2px; align-self: flex-start; }
-    .dp-msg.user { background: var(--grad); color:#fff; border-bottom-right-radius: 2px; align-self: flex-end; }
+
+    .dp-msg.bot {
+      background: rgba(173, 55, 241, 0.15);
+      border-bottom-left-radius: 2px;
+      align-self: flex-start;
+    }
+
+    .dp-msg.user {
+      background: var(--grad);
+      color: #fff;
+      border-bottom-right-radius: 2px;
+      align-self: flex-end;
+    }
 
     /* ==========================================
        CTA BANNER
@@ -510,27 +787,47 @@
     #cta {
       padding: 80px 0;
     }
+
     .cta-box {
       background: var(--glass);
-      border: 1px solid rgba(173,55,241,0.25);
+      border: 1px solid rgba(173, 55, 241, 0.25);
       border-radius: 24px;
       padding: 64px 48px;
       text-align: center;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 0 80px rgba(173,55,241,0.1) inset;
+      box-shadow: 0 0 80px rgba(173, 55, 241, 0.1) inset;
     }
+
     .cta-box::before {
       content: '';
       position: absolute;
-      top: -80px; left: 50%; transform: translateX(-50%);
-      width: 500px; height: 500px;
-      background: radial-gradient(circle, rgba(173,55,241,0.12) 0%, transparent 70%);
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(173, 55, 241, 0.12) 0%, transparent 70%);
       pointer-events: none;
     }
-    .cta-box .section-title { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 14px; }
-    .cta-box .section-sub { margin: 0 auto 36px; font-size: 1.02rem; }
-    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .cta-box .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+
+    .cta-box .section-sub {
+      margin: 0 auto 36px;
+      font-size: 1.02rem;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     .btn-cta-main {
       display: inline-flex;
       align-items: center;
@@ -543,9 +840,14 @@
       font-size: 1rem;
       letter-spacing: 0.02em;
       transition: transform 0.3s, box-shadow 0.3s;
-      box-shadow: 0 0 40px rgba(255,0,157,0.4);
+      box-shadow: 0 0 40px rgba(255, 0, 157, 0.4);
     }
-    .btn-cta-main:hover { transform: translateY(-3px); box-shadow: 0 0 60px rgba(255,0,157,0.55); }
+
+    .btn-cta-main:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 60px rgba(255, 0, 157, 0.55);
+    }
+
     .btn-cta-ghost {
       display: inline-flex;
       align-items: center;
@@ -559,17 +861,25 @@
       border: 1px solid var(--border);
       transition: border-color 0.3s, color 0.3s;
     }
-    .btn-cta-ghost:hover { border-color: rgba(173,55,241,0.5); color: var(--violet); }
+
+    .btn-cta-ghost:hover {
+      border-color: rgba(173, 55, 241, 0.5);
+      color: var(--violet);
+    }
 
     /* ==========================================
        APLICACIONES
     ========================================== */
-    #apps { background: rgba(255,255,255,0.015); }
+    #apps {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(2,1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 16px;
     }
+
     .app-item {
       display: flex;
       align-items: flex-start;
@@ -580,21 +890,44 @@
       padding: 24px;
       transition: border-color 0.3s, transform 0.3s;
     }
-    .app-item:hover { border-color: rgba(173,55,241,0.3); transform: translateY(-2px); }
-    .app-icon {
-      width: 44px; height: 44px; flex-shrink: 0;
-      background: rgba(173,55,241,0.12);
-      border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--violet); font-size: 1.1rem;
+
+    .app-item:hover {
+      border-color: rgba(173, 55, 241, 0.3);
+      transform: translateY(-2px);
     }
-    .app-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
-    .app-item p  { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      background: rgba(173, 55, 241, 0.12);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--violet);
+      font-size: 1.1rem;
+    }
+
+    .app-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .app-item p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
 
     /* ==========================================
        CONTACT
     ========================================== */
-    #contact { padding: 100px 0; }
+    #contact {
+      padding: 100px 0;
+    }
+
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -602,6 +935,7 @@
       max-width: 700px;
       margin: 0 auto;
     }
+
     .contact-card {
       background: var(--glass);
       border: 1px solid var(--border);
@@ -610,25 +944,41 @@
       text-align: center;
       transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
     }
+
     .contact-card:hover {
-      border-color: rgba(255,0,157,0.35);
+      border-color: rgba(255, 0, 157, 0.35);
       transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(255,0,157,0.12);
+      box-shadow: 0 16px 40px rgba(255, 0, 157, 0.12);
     }
+
     .contact-card-icon {
-      width: 56px; height: 56px;
+      width: 56px;
+      height: 56px;
       background: var(--grad);
       border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.4rem; color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #fff;
       margin: 0 auto 16px;
     }
-    .contact-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-    .contact-card a  {
-      font-size: 0.9rem; color: var(--muted);
+
+    .contact-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-card a {
+      font-size: 0.9rem;
+      color: var(--muted);
       transition: color 0.3s;
     }
-    .contact-card a:hover { color: var(--pink); }
+
+    .contact-card a:hover {
+      color: var(--pink);
+    }
 
     /* ==========================================
        FOOTER
@@ -638,31 +988,50 @@
       padding: 28px 0;
       text-align: center;
     }
-    footer p { font-size: 0.78rem; color: var(--muted); }
-    footer a { color: var(--violet); }
-    footer a:hover { color: var(--pink); }
+
+    footer p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--violet);
+    }
+
+    footer a:hover {
+      color: var(--pink);
+    }
 
     /* ==========================================
        SOCIAL SIDEBAR
     ========================================== */
     .social-bar {
       position: fixed;
-      right: 0; top: 50%;
+      right: 0;
+      top: 50%;
       transform: translateY(-50%);
       z-index: 998;
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
+
     .social-bar a {
-      width: 48px; height: 48px;
-      display: flex; align-items: center; justify-content: center;
-      background: rgba(255,255,255,0.07);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.07);
       color: var(--violet);
       font-size: 1rem;
       transition: background 0.3s, color 0.3s;
     }
-    .social-bar a:hover { background: var(--pink); color: #fff; }
+
+    .social-bar a:hover {
+      background: var(--pink);
+      color: #fff;
+    }
 
     /* ==========================================
        DIVIDER
@@ -677,385 +1046,439 @@
        RESPONSIVE
     ========================================== */
     @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; }
-      .hero-chat-preview { display: none; }
-      .features-grid { grid-template-columns: repeat(2,1fr); }
-      .demos-grid { grid-template-columns: 1fr; }
-      .apps-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; max-width: 360px; }
-      .cta-box { padding: 44px 24px; }
-      .nav-links { display: none; }
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-chat-preview {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .demos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .apps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+      }
+
+      .cta-box {
+        padding: 44px 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
     }
+
     @media (max-width: 560px) {
-      .features-grid { grid-template-columns: 1fr; }
-      .hero-stats { gap: 20px; }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<!-- Video Background -->
-<div id="video-bg">
-  <video autoplay muted loop playsinline>
-    <source src="images/video-bg-01.mp4" type="video/mp4">
-  </video>
-</div>
-
-<!-- Social Sidebar -->
-<div class="social-bar">
-  <a href="https://walink.co/898382" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-  <a href="mailto:info@synaptx.com.ar" title="Email"><i class="fa-regular fa-envelope"></i></a>
-</div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="#" class="logo">
-      <img src="images/logosyn.png" alt="Synaptx logo">
-      <span class="logo-text">synaptx</span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#features">Qué hacemos</a></li>
-      <li><a href="#demos">Demos</a></li>
-      <li><a href="#apps">Aplicaciones</a></li>
-      <li><a href="#contact">Contacto</a></li>
-    </ul>
-    <a href="https://walink.co/898382" target="_blank" class="nav-links nav-cta" style="list-style:none;">
-      Hablar con ventas →
-    </a>
+  <!-- Video Background -->
+  <div id="video-bg">
+    <video autoplay muted loop playsinline>
+      <source src="images/video-bg-01.mp4" type="video/mp4">
+    </video>
   </div>
-</nav>
 
-<div class="page">
+  <!-- Social Sidebar -->
+  <div class="social-bar">
+    <a href="https://walink.co/898382" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="mailto:info@synaptx.com.ar" title="Email"><i class="fa-regular fa-envelope"></i></a>
+  </div>
 
-  <!-- ==========================================
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">
+        <img src="images/logosyn.png" alt="Synaptx logo">
+        <span class="logo-text">synaptx</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Qué hacemos</a></li>
+        <li><a href="#demos">Demos</a></li>
+        <li><a href="#apps">Aplicaciones</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <a href="https://walink.co/898382" target="_blank" class="nav-links nav-cta" style="list-style:none;">
+        Hablar con ventas →
+      </a>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- ==========================================
        HERO
   ========================================== -->
-  <section id="hero">
-    <div class="container">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <div class="hero-tag">
-            <span></span>
-            Inteligencia Artificial Conversacional
-          </div>
-          <h1 class="hero-title">
-            Tu negocio, <em>siempre disponible</em> para cada cliente
-          </h1>
-          <p class="hero-sub">
-            Creamos chatbots de IA entrenados con tu información, que atienden, venden y gestionan turnos en tiempo real. Sin código, sin complicaciones.
-          </p>
-          <div class="hero-actions">
-            <a href="#demos" class="btn-primary">
-              <i class="fa-solid fa-bolt"></i>
-              Probá los demos
-            </a>
-            <a href="#contact" class="btn-ghost">
-              Hablar con el equipo <i class="fa-solid fa-arrow-right"></i>
-            </a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-item">
-              <div class="stat-num">24/7</div>
-              <div class="stat-label">Disponibilidad</div>
+    <section id="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-content">
+            <div class="hero-tag">
+              <span></span>
+              Inteligencia Artificial Conversacional
             </div>
-            <div class="stat-item">
-              <div class="stat-num">+80%</div>
-              <div class="stat-label">Consultas resueltas</div>
+            <h1 class="hero-title">
+              Tu negocio, <em>siempre disponible</em> para cada cliente
+            </h1>
+            <p class="hero-sub">
+              Creamos chatbots de IA entrenados con tu información, que atienden, venden y gestionan turnos en tiempo
+              real. Sin código, sin complicaciones.
+            </p>
+            <div class="hero-actions">
+              <a href="#demos" class="btn-primary">
+                <i class="fa-solid fa-bolt"></i>
+                Probá los demos
+              </a>
+              <a href="#contact" class="btn-ghost">
+                Hablar con el equipo <i class="fa-solid fa-arrow-right"></i>
+              </a>
             </div>
-            <div class="stat-item">
-              <div class="stat-num">&lt;1 seg</div>
-              <div class="stat-label">Tiempo respuesta</div>
+            <div class="hero-stats">
+              <div class="stat-item">
+                <div class="stat-num">24/7</div>
+                <div class="stat-label">Disponibilidad</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">+80%</div>
+                <div class="stat-label">Consultas resueltas</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-num">&lt;1 seg</div>
+                <div class="stat-label">Tiempo respuesta</div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Chat preview animated -->
-        <div class="hero-chat-preview">
-          <div class="chat-preview-header">
-            <div class="chat-preview-avatar"><i class="fa-solid fa-robot"></i></div>
-            <div>
-              <div class="chat-preview-name">Asistente Synaptx</div>
-              <div class="chat-preview-status">En línea ahora</div>
+          <!-- Chat preview animated -->
+          <div class="hero-chat-preview">
+            <div class="chat-preview-header">
+              <div class="chat-preview-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <div class="chat-preview-name">Asistente Synaptx</div>
+                <div class="chat-preview-status">En línea ahora</div>
+              </div>
+              <div class="chat-preview-dots">
+                <span></span><span></span><span></span>
+              </div>
             </div>
-            <div class="chat-preview-dots">
-              <span></span><span></span><span></span>
+            <div class="chat-preview-body">
+              <div class="cp-msg bot">¡Hola! Soy tu asistente virtual. ¿En qué te puedo ayudar hoy? 👋</div>
+              <div class="cp-msg user">Quiero saber los precios</div>
+              <div class="cp-msg bot">¡Claro! Tenemos planes desde <strong>$X por mes</strong>. ¿Querés que te cuente
+                qué incluye cada uno?</div>
+              <div class="cp-msg user">Sí, el básico</div>
+              <div class="cp-typing"><span></span><span></span><span></span></div>
             </div>
-          </div>
-          <div class="chat-preview-body">
-            <div class="cp-msg bot">¡Hola! Soy tu asistente virtual. ¿En qué te puedo ayudar hoy? 👋</div>
-            <div class="cp-msg user">Quiero saber los precios</div>
-            <div class="cp-msg bot">¡Claro! Tenemos planes desde <strong>$X por mes</strong>. ¿Querés que te cuente qué incluye cada uno?</div>
-            <div class="cp-msg user">Sí, el básico</div>
-            <div class="cp-typing"><span></span><span></span><span></span></div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================
+    <!-- ==========================================
        FEATURES
   ========================================== -->
-  <section id="features">
-    <div class="container">
-      <div class="section-header centered">
-        <div class="section-label">Qué hacemos</div>
-        <h2 class="section-title">Todo lo que tu negocio necesita, <em>automatizado</em></h2>
-        <p class="section-sub">Chatbots entrenados con tu información, integrados a tus canales, disponibles las 24hs.</p>
+    <section id="features">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label">Qué hacemos</div>
+          <h2 class="section-title">Todo lo que tu negocio necesita, <em>automatizado</em></h2>
+          <p class="section-sub">Chatbots entrenados con tu información, integrados a tus canales, disponibles las 24hs.
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
+            <h3>Atención 24/7</h3>
+            <p>Respuestas al instante, sin límites de horario ni personal extra.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
+            <h3>Automatización</h3>
+            <p>Liberá a tu equipo de las consultas repetitivas para enfocarse en lo importante.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Personalización</h3>
+            <p>Entrenamos el bot con tu contenido para que suene como tu marca.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h3>Multi-canal</h3>
+            <p>Integración con WhatsApp, web, MercadoLibre, email y más.</p>
+          </div>
+        </div>
       </div>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-clock"></i></div>
-          <h3>Atención 24/7</h3>
-          <p>Respuestas al instante, sin límites de horario ni personal extra.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-bolt-lightning"></i></div>
-          <h3>Automatización</h3>
-          <p>Liberá a tu equipo de las consultas repetitivas para enfocarse en lo importante.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-          <h3>Personalización</h3>
-          <p>Entrenamos el bot con tu contenido para que suene como tu marca.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon"><i class="fa-brands fa-whatsapp"></i></div>
-          <h3>Multi-canal</h3>
-          <p>Integración con WhatsApp, web, MercadoLibre, email y más.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================
+    <!-- ==========================================
        DEMOS — protagonistas
   ========================================== -->
-  <section id="demos">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">Demos interactivos</div>
-        <h2 class="section-title">Probálos ahora mismo, <em>en vivo</em></h2>
-        <p class="section-sub">Cuatro casos de uso reales. Hacé clic en "Probar" y chateá directo con el asistente.</p>
+    <section id="demos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Demos interactivos</div>
+          <h2 class="section-title">Probálos ahora mismo, <em>en vivo</em></h2>
+          <p class="section-sub">Cuatro casos de uso reales. Hacé clic en "Probar" y chateá directo con el asistente.
+          </p>
+        </div>
+        <div class="demos-grid">
+
+          <!-- VENTAS -->
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-card-info">
+                <div class="demo-avatar">N</div>
+                <div>
+                  <div class="demo-name">Nico — Ventas</div>
+                  <div class="demo-role">Kávora Mobility</div>
+                </div>
+              </div>
+              <span class="demo-badge badge-ventas">Ventas</span>
+            </div>
+            <div class="demo-preview">
+              <div class="dp-msg bot">¡Hola! ¿Estás buscando una bici o monopatín eléctrico? Te ayudo 🛴</div>
+              <div class="dp-msg user">Quiero una bici para ciudad</div>
+              <div class="dp-msg bot">Perfecto, tengo varias opciones para vos. ¿Cuál es tu presupuesto?</div>
+            </div>
+            <div class="demo-card-desc">
+              <strong>Bot de ventas de Kávora Mobility:</strong> asesora en la compra de monopatines y bicis eléctricas
+              con atención personalizada.
+            </div>
+            <div class="demo-card-action">
+              <!-- <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot
+                activo</span>
+               <a href="chatbot-ventas.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a> -->
+            </div>
+          </div>
+
+          <!-- RESERVAS -->
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-card-info">
+                <div class="demo-avatar" style="background:linear-gradient(135deg,#ff009d,#ad37f1)">M</div>
+                <div>
+                  <div class="demo-name">Mia — Atención al cliente</div>
+                  <div class="demo-role">Inmobiliaria </div>
+                </div>
+              </div>
+              <span class="demo-badge badge-reservas">Atención al cliente</span>
+            </div>
+            <div class="demo-preview">
+              <div class="dp-msg bot">¡Hola! Soy la asesora virtual de atención al cliente 😊</div>
+
+              <div class="dp-msg bot"> En qué puedo ayudarte hoy? Elegí una opción:<br>
+                1️⃣ Quiero alquilar / comprar <br>
+                2️⃣ Soy propietario <br>
+                3️⃣ Soy inquilino <br>
+                4️⃣ Consorcio <br>
+                5️⃣ Otras consultas <br>
+              </div>
+              <div class="dp-msg user">3 </div>
+            </div>
+            <div class="demo-card-desc">
+              <strong>Bot de Atención al cliente:</strong> acompaña al cliente en sus consultas y necesidades.
+            </div>
+            <div class="demo-card-action">
+              <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot
+                activo</span>
+              <a href="chat_salomon-inq-web.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
+            </div>
+          </div>
+
+          <!-- TURNOS -->
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-card-info">
+                <div class="demo-avatar" style="background:linear-gradient(135deg,#16a34a,#4ade80)">V</div>
+                <div>
+                  <div class="demo-name">Vale — Turnos</div>
+                  <div class="demo-role">Clínica Vital</div>
+                </div>
+              </div>
+              <span class="demo-badge badge-turnos">Turnos</span>
+            </div>
+            <div class="demo-preview">
+              <div class="dp-msg bot">Hola, soy Vale de Clínica Vital. ¿Querés sacar un turno? 📅</div>
+              <div class="dp-msg user">Sí, con el Dr. López el martes</div>
+              <div class="dp-msg bot">¡Perfecto! Martes disponible a las 10am y 15hs. ¿Cuál preferís?</div>
+            </div>
+            <div class="demo-card-desc">
+              <strong>Bot de turnos médicos:</strong> agenda, reprograma o cancela citas y responde consultas como una
+              secretaria real.
+            </div>
+            <div class="demo-card-action">
+              <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot
+                activo</span>
+              <a href="chat_clinica.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
+            </div>
+          </div>
+
+          <!-- ATENCION -->
+          <div class="demo-card">
+            <div class="demo-card-header">
+              <div class="demo-card-info">
+                <div class="demo-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">L</div>
+                <div>
+                  <div class="demo-name">Caro Inmobiliaria — Venta</div>
+                  <div class="demo-role">Inmobiliaria</div>
+                </div>
+              </div>
+              <span class="demo-badge badge-atencion">Venta</span>
+            </div>
+            <div class="demo-preview">
+              <div class="dp-msg bot">¡Hola! Soy Caro asesora virtual de Corsur Propiedades 😊
+                ¿En qué puedo ayudarte?</div>
+              <div class="dp-msg user">Quiero Alquilar una Casa en el Cerro de las Rosas</div>
+              <div class="dp-msg bot">🏠 Opción 1 - casa en Cerro de las Rosas
+                📍 Av. Rafael Núñez 1234
+                🚪 4 ambientes | 🛏️ 3 dormitorios
+                💰 $250.000
+                🏦 Apto banco: No
+                📝 Casa en Cerro de las Rosas. 3 dormitorios, living, cocina equipada, patio con asador. Ideal para
+                familia. Zona tranquila y residencial.
+              </div>
+            </div>
+            <div class="demo-card-desc">
+              <strong>Bot de Ventas</strong> responde consultas sobre alquileres, compras y ventas de propiedades.
+            </div>
+            <div class="demo-card-action">
+              <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot
+                activo</span>
+              <a href="chat_salomon-web.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
+            </div>
+          </div>
+
+        </div>
       </div>
-      <div class="demos-grid">
+    </section>
 
-        <!-- VENTAS -->
-        <div class="demo-card">
-          <div class="demo-card-header">
-            <div class="demo-card-info">
-              <div class="demo-avatar">N</div>
-              <div>
-                <div class="demo-name">Nico — Ventas</div>
-                <div class="demo-role">Kávora Mobility</div>
-              </div>
-            </div>
-            <span class="demo-badge badge-ventas">Ventas</span>
-          </div>
-          <div class="demo-preview">
-            <div class="dp-msg bot">¡Hola! ¿Estás buscando una bici o monopatín eléctrico? Te ayudo 🛴</div>
-            <div class="dp-msg user">Quiero una bici para ciudad</div>
-            <div class="dp-msg bot">Perfecto, tengo varias opciones para vos. ¿Cuál es tu presupuesto?</div>
-          </div>
-          <div class="demo-card-desc">
-            <strong>Bot de ventas de Kávora Mobility:</strong> asesora en la compra de monopatines y bicis eléctricas con atención personalizada.
-          </div>
-          <div class="demo-card-action">
-            <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot activo</span>
-            <a href="chatbot-ventas.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
-          </div>
-        </div>
-
-        <!-- RESERVAS -->
-        <div class="demo-card">
-          <div class="demo-card-header">
-            <div class="demo-card-info">
-              <div class="demo-avatar" style="background:linear-gradient(135deg,#ff009d,#ad37f1)">M</div>
-              <div>
-                <div class="demo-name">Mia — Atención al cliente</div>
-                <div class="demo-role">Inmobiliaria</div>
-              </div>
-            </div>
-            <span class="demo-badge badge-reservas">Atención al cliente</span>
-          </div>
-          <div class="demo-preview">
-            <div class="dp-msg bot">¡Hola! Soy la asesora virtual de atención al cliente 😊</div> 
-           
-            <div class="dp-msg bot"> En qué puedo ayudarte hoy? Elegí una opción:<br>
-               1️⃣ Quiero alquilar / comprar <br>
-               2️⃣ Soy propietario <br>
-               3️⃣ Soy inquilino <br>
-               4️⃣ Consorcio <br>
-               5️⃣ Otras consultas <br>
-            </div>
-             <div class="dp-msg user">3 </div>
-          </div>
-          <div class="demo-card-desc">
-            <strong>Bot de Atención al cliente:</strong> acompaña al cliente en sus consultas y necesidades.
-          </div>
-          <div class="demo-card-action">
-            <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot activo</span>
-            <a href="chat_salomon-inq-web.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
-          </div>
-        </div>
-
-        <!-- TURNOS -->
-        <div class="demo-card">
-          <div class="demo-card-header">
-            <div class="demo-card-info">
-              <div class="demo-avatar" style="background:linear-gradient(135deg,#16a34a,#4ade80)">V</div>
-              <div>
-                <div class="demo-name">Vale — Turnos</div>
-                <div class="demo-role">Clínica Vitalena</div>
-              </div>
-            </div>
-            <span class="demo-badge badge-turnos">Turnos</span>
-          </div>
-          <div class="demo-preview">
-            <div class="dp-msg bot">Hola, soy Vale de Clínica Vitalena. ¿Querés sacar un turno? 📅</div>
-            <div class="dp-msg user">Sí, con el Dr. López el martes</div>
-            <div class="dp-msg bot">¡Perfecto! Martes disponible a las 10am y 15hs. ¿Cuál preferís?</div>
-          </div>
-          <div class="demo-card-desc">
-            <strong>Bot de turnos médicos:</strong> agenda, reprograma o cancela citas y responde consultas como una secretaria real.
-          </div>
-          <div class="demo-card-action">
-            <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot activo</span>
-            <a href="chatbot-turnos.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
-          </div>
-        </div>
-
-        <!-- ATENCION -->
-        <div class="demo-card">
-          <div class="demo-card-header">
-            <div class="demo-card-info">
-              <div class="demo-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">L</div>
-              <div>
-                <div class="demo-name">Luna — Atención</div>
-                <div class="demo-role">Lunaia Home</div>
-              </div>
-            </div>
-            <span class="demo-badge badge-atencion">Atención</span>
-          </div>
-          <div class="demo-preview">
-            <div class="dp-msg bot">¡Hola! Bienvenida a Lunaia Home. ¿Puedo ayudarte con tu pedido? 📦</div>
-            <div class="dp-msg user">Quiero saber el estado de mi envío</div>
-            <div class="dp-msg bot">Dame tu número de orden y lo chequeo ahora mismo.</div>
-          </div>
-          <div class="demo-card-desc">
-            <strong>Bot de atención al cliente de Lunaia Home:</strong> responde consultas sobre productos, pedidos y envíos.
-          </div>
-          <div class="demo-card-action">
-            <span class="demo-hint"><i class="fa-solid fa-circle" style="color:#4ade80;font-size:0.55rem;"></i> Bot activo</span>
-            <a href="chatbot-atencion.html" class="btn-demo"><i class="fa-solid fa-message"></i> Probar ahora</a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================
+    <!-- ==========================================
        CTA PRINCIPAL
   ========================================== -->
-  <section id="cta">
-    <div class="container">
-      <div class="cta-box">
-        <div class="section-label">Empezá hoy</div>
-        <h2 class="section-title">¿Listo para automatizar tu <em>atención al cliente</em>?</h2>
-        <p class="section-sub">Sin tecnicismos, sin contratos largos. Te armamos un bot a medida en días y lo conectamos a tu canal favorito.</p>
-        <div class="cta-actions">
-          <a href="https://walink.co/898382" target="_blank" class="btn-cta-main">
-            <i class="fa-brands fa-whatsapp"></i>
-            Hablamos por WhatsApp
-          </a>
-          <a href="mailto:info@synaptx.com.ar" class="btn-cta-ghost">
-            <i class="fa-regular fa-envelope"></i>
-            Escribinos un mail
-          </a>
+    <section id="cta">
+      <div class="container">
+        <div class="cta-box">
+          <div class="section-label">Empezá hoy</div>
+          <h2 class="section-title">¿Listo para automatizar tu <em>atención al cliente</em>?</h2>
+          <p class="section-sub">Sin tecnicismos, sin contratos largos. Te armamos un bot a medida en días y lo
+            conectamos a tu canal favorito.</p>
+          <div class="cta-actions">
+            <a href="https://walink.co/898382" target="_blank" class="btn-cta-main">
+              <i class="fa-brands fa-whatsapp"></i>
+              Hablamos por WhatsApp
+            </a>
+            <a href="mailto:info@synaptx.com.ar" class="btn-cta-ghost">
+              <i class="fa-regular fa-envelope"></i>
+              Escribinos un mail
+            </a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================
+    <!-- ==========================================
        APLICACIONES
   ========================================== -->
-  <section id="apps">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">Aplicaciones</div>
-        <h2 class="section-title">Soluciones para cada <em>etapa de tu negocio</em></h2>
-        <p class="section-sub">Desde la primera consulta hasta el pago, nuestros asistentes acompañan todo el camino.</p>
+    <section id="apps">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-label">Aplicaciones</div>
+          <h2 class="section-title">Soluciones para cada <em>etapa de tu negocio</em></h2>
+          <p class="section-sub">Desde la primera consulta hasta el pago, nuestros asistentes acompañan todo el camino.
+          </p>
+        </div>
+        <div class="apps-grid">
+          <div class="app-item">
+            <div class="app-icon"><i class="fa-regular fa-comment-dots"></i></div>
+            <div>
+              <h4>Atención al Cliente</h4>
+              <p>Respuestas inmediatas a preguntas frecuentes, reducción de tiempos de espera y resolución automática de
+                casos simples.</p>
+            </div>
+          </div>
+          <div class="app-item">
+            <div class="app-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+            <div>
+              <h4>Marketing y Ventas</h4>
+              <p>Guía a potenciales clientes, ofrece recomendaciones personalizadas y asiste durante el proceso de
+                compra.</p>
+            </div>
+          </div>
+          <div class="app-item">
+            <div class="app-icon"><i class="fa-regular fa-calendar-check"></i></div>
+            <div>
+              <h4>Reserva de Turnos</h4>
+              <p>Agenda citas automáticamente, envía recordatorios y gestiona cancelaciones sin intervención humana.</p>
+            </div>
+          </div>
+          <div class="app-item">
+            <div class="app-icon"><i class="fa-solid fa-users"></i></div>
+            <div>
+              <h4>Soporte Interno</h4>
+              <p>Ayuda a tu equipo con consultas frecuentes, capacitación y acceso rápido a información interna.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="apps-grid">
-        <div class="app-item">
-          <div class="app-icon"><i class="fa-regular fa-comment-dots"></i></div>
-          <div>
-            <h4>Atención al Cliente</h4>
-            <p>Respuestas inmediatas a preguntas frecuentes, reducción de tiempos de espera y resolución automática de casos simples.</p>
-          </div>
-        </div>
-        <div class="app-item">
-          <div class="app-icon"><i class="fa-solid fa-cart-shopping"></i></div>
-          <div>
-            <h4>Marketing y Ventas</h4>
-            <p>Guía a potenciales clientes, ofrece recomendaciones personalizadas y asiste durante el proceso de compra.</p>
-          </div>
-        </div>
-        <div class="app-item">
-          <div class="app-icon"><i class="fa-regular fa-calendar-check"></i></div>
-          <div>
-            <h4>Reserva de Turnos</h4>
-            <p>Agenda citas automáticamente, envía recordatorios y gestiona cancelaciones sin intervención humana.</p>
-          </div>
-        </div>
-        <div class="app-item">
-          <div class="app-icon"><i class="fa-solid fa-users"></i></div>
-          <div>
-            <h4>Soporte Interno</h4>
-            <p>Ayuda a tu equipo con consultas frecuentes, capacitación y acceso rápido a información interna.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ==========================================
+    <!-- ==========================================
        CONTACT
   ========================================== -->
-  <section id="contact">
-    <div class="container">
-      <div class="section-header centered">
-        <div class="section-label">Contacto</div>
-        <h2 class="section-title">Hacé <em>crecer tu negocio</em></h2>
-        <p class="section-sub">Contactanos y te armamos una propuesta a medida en menos de 24hs.</p>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-card">
-          <div class="contact-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
-          <h3>WhatsApp</h3>
-          <a href="https://walink.co/898382" target="_blank">+54 9 11 3315-8921</a>
+    <section id="contact">
+      <div class="container">
+        <div class="section-header centered">
+          <div class="section-label">Contacto</div>
+          <h2 class="section-title">Hacé <em>crecer tu negocio</em></h2>
+          <p class="section-sub">Contactanos y te armamos una propuesta a medida en menos de 24hs.</p>
         </div>
-        <div class="contact-card">
-          <div class="contact-card-icon"><i class="fa-regular fa-envelope"></i></div>
-          <h3>E-Mail</h3>
-          <a href="mailto:info@synaptx.com.ar">info@synaptx.com.ar</a>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fa-brands fa-whatsapp"></i></div>
+            <h3>WhatsApp</h3>
+            <a href="https://walink.co/898382" target="_blank">+54 9 11 3315-8921</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fa-regular fa-envelope"></i></div>
+            <h3>E-Mail</h3>
+            <a href="mailto:info@synaptx.com.ar">info@synaptx.com.ar</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOOTER -->
-  <footer>
-    <div class="container">
-      <p>© 2025 Synaptx — <em>Conversaciones inteligentes, resultados reales</em> · Desarrollado por <a href="https://lucasconti.netlify.app/" target="_blank">Lucas Conti</a></p>
-    </div>
-  </footer>
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <p>© 2025 Synaptx — <em>Conversaciones inteligentes, resultados reales</em> · Desarrollado por <a
+            href="https://lucasconti.netlify.app/" target="_blank">Lucas Conti</a></p>
+      </div>
+    </footer>
 
-</div><!-- .page -->
+  </div><!-- .page -->
 
 </body>
+
 </html>
